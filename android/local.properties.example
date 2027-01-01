@@ -1,0 +1,7 @@
+# این فایل را کپی کرده و مسیرهای سیستم خود را جایگزین کنید.
+# flutter pub get معمولاً این فایل را خودکار می‌سازد.
+sdk.dir=C:\\Users\\YOUR_USER\\AppData\\Local\\Android\\sdk
+flutter.sdk=C:\\src\\flutter
+flutter.buildMode=debug
+flutter.versionName=1.0.0
+flutter.versionCode=1
