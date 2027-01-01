@@ -28,7 +28,6 @@ class DatabaseService {
   }
 
   Future<void> _onCreate(Database db, int version) async {
-    // جدول کارهای روزمره (To-Do)
     await db.execute('''
       CREATE TABLE todos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -38,7 +37,6 @@ class DatabaseService {
       )
     ''');
 
-    // جدول امور مالی (Transactions)
     await db.execute('''
       CREATE TABLE transactions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,7 +47,6 @@ class DatabaseService {
       )
     ''');
 
-    // جدول کالری و تغذیه
     await db.execute('''
       CREATE TABLE meals (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -87,7 +84,7 @@ class DatabaseService {
     return await db.delete('todos', where: 'id = ?', whereArgs: [id]);
   }
 
-  // متدهای امور مالی (حل تداخل کلمه Transaction)
+  // متدهای مالی
   Future<int> insertTransaction(Transaction transaction) async {
     final db = await database;
     return await db.insert('transactions', transaction.toMap());
