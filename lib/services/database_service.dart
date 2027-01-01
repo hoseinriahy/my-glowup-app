@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:sqflite/sqflite.dart';
+import 'package:sqflite/sqflite.dart' hide Transaction;
 import '../models/models.dart';
 
 class DatabaseService {
@@ -93,7 +93,8 @@ class DatabaseService {
   Future<List<Transaction>> getTransactions() async {
     final d = await db;
     final rows = await d.query('transactions', orderBy: 'date DESC');
-    return rows.map(Transaction.fromMap).toList();
+    return rows.map((row) => app_models.Transaction.fromMap(row)).toList();
+
   }
 
   Future<int> insertTransaction(Transaction t) async => (await db).insert('transactions', t.toMap());
